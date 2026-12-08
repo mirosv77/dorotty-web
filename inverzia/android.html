@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverzia laden</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styl.css">
+<style>
+  .tlacidla { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .tlacidla a { display: block; padding: 16px; border-radius: 12px; text-align: center; font-size: 1.15em;
+    font-weight: bold; text-decoration: none; background: #1a73e8; color: #fff; }
+  .tlacidla a.druhe { background: transparent; color: inherit; border: 1px solid currentColor; font-weight: normal; }
+</style>
+<!--
+  Odkaz pre Instagram (bio). Instagram odkaz priamo na play.google.com neotvorí – po ťuknutí len blikne
+  (8. 12. 2026, iPhone aj Android). Túto stránku otvorí ako bežný web a stránka potom:
+  - Android: appka Obchod Play cez intent:// (pri chybe web Google Play),
+  - iPhone / iPad: App Store,
+  - inak: tlačidlá pre oba obchody.
+-->
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var play = 'https://play.google.com/store/apps/details?id=com.kubcosv.inverzia&hl=de';
+    var intent = 'intent://details?id=com.kubcosv.inverzia#Intent;scheme=market;package=com.android.vending;' +
+      'S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    var appStore = 'https://apps.apple.com/de/app/id6821309047?ct=instagram-bio';
+    var android = /Android/i.test(ua);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios) { location.replace(appStore); return; }
+    // Najprv vykresliť tlačidlá, až potom skok do Obchodu Play – keby ho prehliadač odmietol,
+    // stránka ostane celá a tlačidlo (ťuknutie = gesto používateľa) otvorí obchod.
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!android) return;
+      document.getElementById('play').href = intent;
+      setTimeout(function () { location.href = intent; }, 300);
+    });
+  })();
+</script>
+</head>
+<body>
+<div class="obal">
+
+  <h1>Über den Wolken</h1>
+  <p><strong>Inverzia · Nebelmeer-Prognose</strong></p>
+  <p>Kostenlose App, ohne Werbung und ohne Anmeldung. Falls sich der Store nicht von selbst öffnet, tippe hier:</p>
+
+  <div class="tlacidla">
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.kubcosv.inverzia&amp;hl=de">Google Play (Android)</a>
+    <a class="druhe" href="https://apps.apple.com/de/app/id6821309047?ct=instagram-bio">App Store (iPhone)</a>
+  </div>
+
+  <p>Mehr zur App: <a href="/nebelmeer">dorotty.cloud/nebelmeer</a></p>
+
+  <footer>
+    <p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutzerklärung</a></p>
+    <p>© 2026 Dorotty, s. r. o.</p>
+  </footer>
+
+</div>
+</body>
+</html>
