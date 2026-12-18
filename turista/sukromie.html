@@ -15,17 +15,17 @@
   <p><a href="#en">English</a></p>
 
   <h1 id="sk">Zásady ochrany súkromia – Turista</h1>
-  <p class="datum">Účinné od 16. decembra 2026</p>
+  <p class="datum">Účinné od 18. decembra 2026</p>
 
   <p>Appku Turista – sprievodca po horách (ďalej „appka“) vydáva spoločnosť Dorotty, s. r. o. Tu sa dozviete, aké údaje appka spracúva, kam a prečo odchádzajú, ako dlho sa uchovávajú a aké máte práva.</p>
 
   <h2>Stručne</h2>
   <ul>
-    <li>Appka nemá účty ani prihlásenie, reklamy, analytiku ani sledovanie a neobsahuje nákupy. Nemá ani vlastný server na údaje používateľov.</li>
+    <li>Appka nemá účty ani prihlásenie, reklamy, analytiku ani sledovanie. Jediný nákup je dobrovoľný príspevok na kávu, ktorý nič neodomyká. Nemá ani vlastný server na údaje používateľov.</li>
     <li>Hľadanie cieľa aj výpočet trás prebiehajú <strong>priamo v mobile</strong>. Uložené túry, nastavenia, stiahnutá mapa Slovenska a siete chodníkov ostávajú <strong>len v mobile</strong>, nemáme k nim prístup.</li>
     <li><strong>Polohu</strong> appka používa len na obrazovke vlastnej navigácie „Turista offline“, na obrazovke Bezpečnosť, pre nadmorskú výšku vpravo hore na obrazovkách (kým je appka otvorená, raz za 5 minút) a v nástrojoch (kompas, Aký to je kopec), nikdy nie na pozadí, a <strong>nikam ju neposiela</strong>.</li>
     <li><strong>Fotoaparát</strong> (len v nástroji Aký to je kopec) a <strong>snímače mobilu</strong> (natočenie, kompas, barometer) appka spracúva len v mobile, nič nenahráva a nikam neposiela.</li>
-    <li>Na počasie posiela službe Open-Meteo súradnice štartu a najvyššieho bodu trasy zaokrúhlené na približne 1 km – <strong>nie vašu polohu</strong>.</li>
+    <li>Na počasie posiela nášmu serveru počasia súradnice štartu a najvyššieho bodu trasy zaokrúhlené na približne 1 km a ich nadmorskú výšku – <strong>nie vašu polohu</strong>. Predpoveď server zistí u nórskeho meteorologického ústavu MET Norway.</li>
     <li>Mapu sťahuje zo služby OpenFreeMap a z nášho mapového servera, výstrahy SHMÚ z verejného kanála MeteoAlarm. Tieto služby dostanú len samotnú požiadavku a IP adresu zariadenia.</li>
   </ul>
 
@@ -51,7 +51,8 @@
 
   <h2>3. Čo appka posiela na internet</h2>
   <ul>
-    <li><strong>Open-Meteo</strong> (api.open-meteo.com) – na predpoveď počasia na deň túry dostane súradnice štartu a najvyššieho bodu vybranej trasy zaokrúhlené na približne 1 km, ich nadmorskú výšku a dátum túry. Nie vašu polohu.</li>
+    <li><strong>Náš server počasia</strong> (pocasie.turista.dorotty.cloud, na Cloudflare) – na predpoveď počasia na deň túry dostane súradnice štartu a najvyššieho bodu vybranej trasy zaokrúhlené na približne 1 km a ich nadmorskú výšku. Nie vašu polohu ani dátum túry. Server sa na predpoveď pre tieto súradnice a výšku opýta Meteorologického ústavu Nórska (<strong>MET Norway</strong>, api.met.no) – ten vašu IP adresu nedostane – a odpoveď drží v medzipamäti najviac hodinu, aby ju dostali aj ďalší používatelia v okolí. Záznamy požiadaviek server nevedie.</li>
+    <li><strong>RevenueCat</strong> (len ak ťuknete na príspevok na kávu, Nastavenia alebo tlačidlo ☕ Káva) – nákup v appke vybavuje služba RevenueCat, Inc. (USA), ktorá sa v appke zapne až po ťuknutí na „☕ Káva pre vývojára“ – dovtedy jej appka nič neposiela. Potom RevenueCat dostane náhodný identifikátor, ktorý vytvorí appka (nie identifikátor zariadenia ani reklamný identifikátor), pri nákupe údaje o ňom z obchodu (produkt, dátum, cena, identifikátor transakcie), typ zariadenia, verziu systému a IP adresu. Platobné údaje (kartu) vidí len App Store alebo Google Play, nie my ani RevenueCat.</li>
     <li><strong>MeteoAlarm</strong> (feeds.meteoalarm.org) – na výstrahy SHMÚ dostane len požiadavku na verejný zoznam výstrah pre Slovensko a na úplný text výstrah pre okresy na trase. Ktoré výstrahy sa týkajú trasy, appka vyberá v mobile.</li>
     <li><strong>OpenFreeMap</strong> (tiles.openfreemap.org) a <strong>náš mapový server</strong> na Cloudflare, ktorý zdieľame s našimi appkami Divočina a Inverzia (divocina.dorotty.cloud, mapa.divocina.dorotty.cloud, mapy.dorotty.cloud, navigacia.dorotty.cloud) – na zobrazenie mapy dostanú požiadavku na časť mapy (súradnice mapových dlaždíc), ktorú si prezeráte. Keď si tlačidlom offline stiahnete mapu Slovenska alebo sieť chodníkov krajiny, náš server dostane len požiadavky na súbory celej mapy či siete (bez polohy) a appka ich potom už nesťahuje.</li>
     <li><strong>Náš mapový server</strong> (mapy.dorotty.cloud) – <strong>Plánovač a výlety mimo Slovenska</strong>: keď sieť chodníkov krajiny nemáte stiahnutú, appka si zo servera vezme len časti siete okolo miesta, kde plánujete, alebo okolo otvoreného výletu (oblasť asi 20 až 60 km). Server tak dostane požiadavky, z ktorých sa dá odvodiť približná oblasť výletu, nie vaša poloha ani meno; nespájame ich s vami a nepoužívame na vašu identifikáciu.</li>
@@ -82,12 +83,12 @@
     <li><strong>Pohyb a kondícia (iPhone):</strong> nadmorská výška vpravo hore číta barometer cez systémové rozhranie pohybu. Krokomer ani údaje o aktivite appka nepoužíva. V systéme Android snímače povolenie nepotrebujú.</li>
     <li><strong>Upozornenia:</strong> pripomienka uloženej túry. Appka o ne požiada pri uložení túry; bez nich sa túra uloží, len bez pripomienky. Vypnete ich v nastaveniach mobilu.</li>
     <li><strong>Vibrácia:</strong> upozornenie pri vlastnej navigácii, keď zídete z trasy.</li>
-    <li><strong>Internet:</strong> mapa, počasie a výstrahy (bod 3).</li>
+    <li><strong>Internet:</strong> mapa, počasie, výstrahy a príspevok na kávu (bod 3).</li>
   </ul>
 
   <h2>7. Právny základ</h2>
   <ul>
-    <li><strong>Plnenie zmluvy</strong> (čl. 6 ods. 1 písm. b) GDPR) – funkcie, o ktoré požiadate: počasie a výstrahy pre vybranú trasu, mapa, navigácia a pripomienka túry.</li>
+    <li><strong>Plnenie zmluvy</strong> (čl. 6 ods. 1 písm. b) GDPR) – funkcie, o ktoré požiadate: počasie a výstrahy pre vybranú trasu, mapa, navigácia, pripomienka túry a nákup príspevku na kávu.</li>
     <li><strong>Súhlas</strong> (čl. 6 ods. 1 písm. a) GDPR) – poloha zariadenia a fotoaparát, ktoré povolíte systémovým povolením. Súhlas môžete kedykoľvek odvolať v nastaveniach mobilu bez vplyvu na zákonnosť predchádzajúceho spracúvania.</li>
     <li><strong>Oprávnený záujem</strong> (čl. 6 ods. 1 písm. f) GDPR) – prevádzka a bezpečnosť mapového servera a vybavenie vašich e-mailov.</li>
   </ul>
@@ -95,8 +96,9 @@
   <h2>8. Komu sa údaje dostanú a prenos mimo EÚ</h2>
   <p>Údaje nepredávame a neposkytujeme ich na marketingové účely. V rozsahu opísanom v bodoch 3 a 4 sa dostanú k týmto poskytovateľom:</p>
   <ul>
-    <li><strong>Cloudflare, Inc.</strong> (USA) – pre nás ako sprostredkovateľ prevádzkuje mapový server a túto webovú stránku. Dostane len požiadavku na časť mapy alebo na stránku, bez cookies a bez sledovania návštevníkov. Prenos do USA prebieha na základe rozhodnutia o primeranosti v rámci EU–U.S. Data Privacy Framework alebo štandardných zmluvných doložiek v zmluve o spracúvaní.</li>
-    <li><strong>Open-Meteo</strong> – prevádzkuje ho OpenMeteo GmbH so sídlom vo Švajčiarsku, ktoré má podľa rozhodnutia Európskej komisie primeranú úroveň ochrany údajov; podľa svojho webu má servery v Európe a v Severnej Amerike. Je to služba tretej strany, ktorá údaje spracúva podľa <a href="https://open-meteo.com/en/terms">vlastných podmienok</a>. Podľa nich môže na prevádzku a ochranu pred zneužitím uchovávať záznamy požiadaviek vrátane IP adresy a súradníc najviac 90 dní.</li>
+    <li><strong>Cloudflare, Inc.</strong> (USA) – pre nás ako sprostredkovateľ prevádzkuje mapový server, server počasia a túto webovú stránku. Dostane len požiadavku na časť mapy, na predpoveď (súradnice zaokrúhlené na ~1 km a výška) alebo na stránku, bez cookies a bez sledovania návštevníkov. Prenos do USA prebieha na základe rozhodnutia o primeranosti v rámci EU–U.S. Data Privacy Framework alebo štandardných zmluvných doložiek v zmluve o spracúvaní.</li>
+    <li><strong>MET Norway</strong> (Meteorologisk institutt, štátny meteorologický ústav Nórska – krajina Európskeho hospodárskeho priestoru) – od nášho servera počasia dostane len zaokrúhlené súradnice a výšku, nie vašu IP adresu ani iný údaj o vás. Predpovede poskytuje pod licenciami CC BY 4.0 a NLOD 2.0.</li>
+    <li><strong>RevenueCat, Inc.</strong> (USA) – pre nás ako sprostredkovateľ vybavuje dobrovoľný príspevok na kávu, v rozsahu náhodného identifikátora, údajov o nákupe, typu zariadenia a IP adresy – až keď na príspevok ťuknete. Prenos do USA prebieha na základe rozhodnutia o primeranosti v rámci EU–U.S. Data Privacy Framework alebo štandardných zmluvných doložiek.</li>
     <li><strong>OpenFreeMap</strong> – prevádzkuje ho Hyperknot Software Kft. (Maďarsko) podľa <a href="https://openfreemap.org/privacy/">vlastných zásad</a>: nepoužíva cookies, IP adresy neukladá do záznamov o prístupe, záznamy servera maže po 7 dňoch (pri bezpečnostnom incidente najneskôr po 30 dňoch) a na doručovanie môže využívať sieť Cloudflare.</li>
     <li><strong>MeteoAlarm</strong> – služba EUMETNET, združenia európskych národných meteorologických služieb.</li>
     <li><strong>Apple a Google</strong> – App Store a Google Play zabezpečujú inštaláciu a aktualizácie appky a údaje pri tom spracúvajú ako samostatní prevádzkovatelia podľa svojich zásad. Ak v mobile povolíte zdieľanie analytiky alebo diagnostiky s vývojármi, môžu nám poskytnúť súhrnné štatistiky a hlásenia o pádoch appky bez vašej identifikácie.</li>
@@ -106,7 +108,8 @@
   <ul>
     <li><strong>Údaje v mobile</strong> (bod 2): kým ich nezmažete v appke alebo appku neodinštalujete. Polohu, obraz z fotoaparátu ani údaje snímačov appka neukladá – snímky na zarovnanie a zastavený obraz sú len dočasné súbory, ktoré appka sama zmaže.</li>
     <li><strong>E-maily:</strong> do vybavenia požiadavky a potom najviac dva roky.</li>
-    <li><strong>Technické údaje u poskytovateľov služieb</strong> (bod 3): podľa ich zásad, napríklad Open-Meteo najviac 90 dní a OpenFreeMap spravidla 7 dní. Technické údaje z nášho mapového servera nepoužívame na vašu identifikáciu.</li>
+    <li><strong>Technické údaje u poskytovateľov služieb</strong> (bod 3): podľa ich zásad, napríklad OpenFreeMap spravidla 7 dní. Technické údaje z nášho mapového servera ani servera počasia nepoužívame na vašu identifikáciu.</li>
+    <li><strong>Príspevok na kávu:</strong> údaje o nákupe uchováva RevenueCat a obchod (App Store, Google Play) počas lehôt podľa účtovných a daňových predpisov.</li>
   </ul>
 
   <h2>10. Vaše práva</h2>
@@ -123,7 +126,7 @@
     <p><a href="#sk">Slovensky</a></p>
 
     <h1>Privacy Policy – Turista</h1>
-    <p class="datum">Effective from 16 December 2026</p>
+    <p class="datum">Effective from 18 December 2026</p>
 
     <p>The Slovak version is authoritative; this translation is provided for your information.</p>
 
@@ -131,11 +134,11 @@
 
     <h2>In short</h2>
     <ul>
-      <li>The app has no accounts or sign-in, no ads, no analytics and no tracking, and it contains no purchases. It also has no server of its own for user data.</li>
+      <li>The app has no accounts or sign-in, no ads, no analytics and no tracking. The only purchase is a voluntary coffee contribution, which unlocks nothing. It also has no server of its own for user data.</li>
       <li>Searching for a destination and calculating routes take place <strong>directly on your phone</strong>. Saved hikes, settings, the downloaded map of Slovakia and trail networks stay <strong>only on your phone</strong>; we have no access to them.</li>
       <li>The app uses your <strong>location</strong> only on the screen of its own navigation, “Turista offline”, on the Safety screen, for the altitude in the top right corner of the screens (while the app is open, once every 5 minutes) and in the tools (compass, What’s that peak?), never in the background, and <strong>does not send it anywhere</strong>.</li>
       <li>The app processes images from the <strong>camera</strong> (only in the What’s that peak? tool) and data from the <strong>phone’s sensors</strong> (orientation, compass, barometer) only on the phone; it records nothing and sends nothing anywhere.</li>
-      <li>For the weather, it sends the Open-Meteo service the coordinates of the start and of the highest point of the route, rounded to about 1 km – <strong>not your location</strong>.</li>
+      <li>For the weather, it sends our weather server the coordinates of the start and of the highest point of the route, rounded to about 1 km, and their elevation – <strong>not your location</strong>. The server gets the forecast from the Norwegian Meteorological Institute (MET Norway).</li>
       <li>It downloads the map from the OpenFreeMap service and from our map server, and the weather warnings of SHMÚ (the Slovak Hydrometeorological Institute) from the public MeteoAlarm feed. These services receive only the request itself and the device’s IP address.</li>
     </ul>
 
@@ -161,7 +164,8 @@
 
     <h2>3. What the app sends over the internet</h2>
     <ul>
-      <li><strong>Open-Meteo</strong> (api.open-meteo.com) – for the weather forecast for the day of the hike, it receives the coordinates of the start and of the highest point of the selected route, rounded to about 1 km, their elevation and the date of the hike. Not your location.</li>
+      <li><strong>Our weather server</strong> (pocasie.turista.dorotty.cloud, on Cloudflare) – for the weather forecast for the day of the hike, it receives the coordinates of the start and of the highest point of the selected route, rounded to about 1 km, and their elevation. Not your location or the date of the hike. The server asks the Norwegian Meteorological Institute (<strong>MET Norway</strong>, api.met.no) for the forecast for these coordinates and elevation – MET Norway does not receive your IP address – and keeps the answer in a cache for at most an hour so that other users nearby get it too. The server keeps no request logs.</li>
+      <li><strong>RevenueCat</strong> (only if you tap the coffee contribution, in Settings or the ☕ Coffee button) – the in-app purchase is handled by RevenueCat, Inc. (USA), which the app starts only after you tap “☕ Coffee for the developer” – until then the app sends it nothing. RevenueCat then receives a random identifier created by the app (not a device or advertising identifier), for a purchase the purchase data from the store (product, date, price, transaction identifier), the device type, system version and IP address. Payment details (your card) are seen only by the App Store or Google Play, not by us or RevenueCat.</li>
       <li><strong>MeteoAlarm</strong> (feeds.meteoalarm.org) – for SHMÚ warnings, it receives only a request for the public list of warnings for Slovakia and for the full text of the warnings for the districts along the route. The app selects on the phone which warnings concern the route.</li>
       <li><strong>OpenFreeMap</strong> (tiles.openfreemap.org) and <strong>our map server</strong> on Cloudflare, which we share with our Divočina and Inverzia apps (divocina.dorotty.cloud, mapa.divocina.dorotty.cloud, mapy.dorotty.cloud, navigacia.dorotty.cloud) – to display the map, they receive a request for the part of the map (the coordinates of map tiles) that you are viewing. When you download the map of Slovakia or a country’s trail network with the offline button, our server receives only requests for the files of the whole map or network (no location), and the app then does not download them again.</li>
       <li><strong>Our map server</strong> (mapy.dorotty.cloud) – <strong>the planner and hikes outside Slovakia</strong>: when you have not downloaded a country’s trail network, the app takes from the server only the parts of the network around the place where you are planning or around the opened hike (an area of about 20 to 60 km). The server thus receives requests from which the approximate area of the hike can be inferred, but not your location or name; we do not link them to you or use them to identify you.</li>
@@ -192,12 +196,12 @@
       <li><strong>Motion &amp; Fitness (iPhone):</strong> the altitude in the top right corner reads the barometer through the system motion interface. The app does not use the step counter or activity data. On Android, the sensors need no permission.</li>
       <li><strong>Notifications:</strong> reminder of a saved hike. The app asks for them when you save a hike; without them the hike is saved, just without a reminder. You can turn them off in your phone’s settings.</li>
       <li><strong>Vibration:</strong> an alert during the app’s own navigation when you leave the route.</li>
-      <li><strong>Internet:</strong> map, weather and warnings (section 3).</li>
+      <li><strong>Internet:</strong> map, weather, warnings and the coffee contribution (section 3).</li>
     </ul>
 
     <h2>7. Legal basis</h2>
     <ul>
-      <li><strong>Performance of a contract</strong> (Article 6(1)(b) GDPR) – features you request: weather and warnings for the selected route, the map, navigation and the hike reminder.</li>
+      <li><strong>Performance of a contract</strong> (Article 6(1)(b) GDPR) – features you request: weather and warnings for the selected route, the map, navigation, the hike reminder and the purchase of a coffee contribution.</li>
       <li><strong>Consent</strong> (Article 6(1)(a) GDPR) – device location and the camera, which you allow with the system permission. You can withdraw consent at any time in your phone’s settings without affecting the lawfulness of earlier processing.</li>
       <li><strong>Legitimate interest</strong> (Article 6(1)(f) GDPR) – operating and securing the map server and handling your emails.</li>
     </ul>
@@ -205,8 +209,9 @@
     <h2>8. Who receives the data and transfers outside the EU</h2>
     <p>We do not sell data or provide them for marketing purposes. To the extent described in sections 3 and 4, they reach these providers:</p>
     <ul>
-      <li><strong>Cloudflare, Inc.</strong> (USA) – operates the map server and this website for us as a processor. It receives only the request for a part of the map or for the page, without cookies and without tracking visitors. Transfers to the USA are based on the adequacy decision under the EU–U.S. Data Privacy Framework or on standard contractual clauses in the data processing agreement.</li>
-      <li><strong>Open-Meteo</strong> – operated by OpenMeteo GmbH, based in Switzerland, a country with an adequate level of data protection under a decision of the European Commission; according to its website, it has servers in Europe and North America. It is a third-party service that processes data under <a href="https://open-meteo.com/en/terms">its own terms</a>. Under them, it may keep request logs, including the IP address and coordinates, for up to 90 days for operation and protection against abuse.</li>
+      <li><strong>Cloudflare, Inc.</strong> (USA) – operates the map server, the weather server and this website for us as a processor. It receives only the request for a part of the map, for a forecast (coordinates rounded to about 1 km and elevation) or for the page, without cookies and without tracking visitors. Transfers to the USA are based on the adequacy decision under the EU–U.S. Data Privacy Framework or on standard contractual clauses in the data processing agreement.</li>
+      <li><strong>MET Norway</strong> (Meteorologisk institutt, the Norwegian state meteorological institute – Norway is in the European Economic Area) – receives from our weather server only the rounded coordinates and elevation, not your IP address or any other data about you. It provides forecasts under the CC BY 4.0 and NLOD 2.0 licences.</li>
+      <li><strong>RevenueCat, Inc.</strong> (USA) – handles the voluntary coffee contribution for us as a processor, to the extent of a random identifier, purchase data, device type and IP address – only once you tap the contribution. Transfers to the USA are based on the adequacy decision under the EU–U.S. Data Privacy Framework or on standard contractual clauses.</li>
       <li><strong>OpenFreeMap</strong> – operated by Hyperknot Software Kft. (Hungary) under <a href="https://openfreemap.org/privacy/">its own privacy policy</a>: it does not use cookies, does not store IP addresses in access logs, deletes server logs after 7 days (after 30 days at the latest in the event of a security incident) and may use the Cloudflare network for delivery.</li>
       <li><strong>MeteoAlarm</strong> – a service of EUMETNET, the association of European national meteorological services.</li>
       <li><strong>Apple and Google</strong> – the App Store and Google Play handle installing and updating the app and, in doing so, process data as independent controllers under their own policies. If you allow sharing analytics or diagnostics with developers on your phone, they may provide us with aggregate statistics and app crash reports that do not identify you.</li>
@@ -216,7 +221,8 @@
     <ul>
       <li><strong>Data on the phone</strong> (section 2): until you delete them in the app or uninstall the app. The app does not store location, the camera image or sensor data – the alignment snapshots and the frozen image are only temporary files that the app deletes itself.</li>
       <li><strong>Emails:</strong> until the request is handled and then for at most two years.</li>
-      <li><strong>Technical data held by service providers</strong> (section 3): according to their policies, for example at most 90 days for Open-Meteo and usually 7 days for OpenFreeMap. We do not use technical data from our map server to identify you.</li>
+      <li><strong>Technical data held by service providers</strong> (section 3): according to their policies, for example usually 7 days for OpenFreeMap. We do not use technical data from our map server or weather server to identify you.</li>
+      <li><strong>Coffee contribution:</strong> purchase data is kept by RevenueCat and the store (App Store, Google Play) for the periods required by accounting and tax law.</li>
     </ul>
 
     <h2>10. Your rights</h2>
