@@ -1,0 +1,4 @@
+# Hlavičky Cloudflare Pages (od 18. 12. 2026). HSTS bez includeSubDomains a bez preload,
+# aby to nezasiahlo subdomény (servery počasia, modely, mapy) – tie majú vlastné nastavenie.
+/*
+  Strict-Transport-Security: max-age=31536000
