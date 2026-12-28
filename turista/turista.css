@@ -50,6 +50,7 @@ img { max-width: 100%; height: auto; display: block; }
 @media (min-width: 56rem) {
   .uvod { position: relative; background: url(/turista/obr/uvod.webp) 60% 100% / cover no-repeat; min-height: min(48.8vw, 46rem); }
   .uvod-obraz { display: none; }
+  .hore { justify-content: flex-start; gap: .25rem 2.5rem; } /* vpravo by prepínač jazyka zakryla silueta */
   .uvod-text { padding-bottom: 5rem; }
   .uvod .popis { max-width: 29rem; }
 }
