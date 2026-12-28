@@ -32,7 +32,10 @@ img { max-width: 100%; height: auto; display: block; }
 /* Úvod */
 .uvod { background: var(--obloha); }
 .uvod-text { padding: 1.25rem 0 2rem; }
-.hore { font-size: .95rem; display: inline-block; padding: .4rem 0; margin-bottom: 1.5rem; color: var(--atrament); }
+.hore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; font-size: .95rem; margin-bottom: 1.5rem; }
+.hore a { color: var(--atrament); display: inline-block; padding: .4rem 0; }
+.hore nav a { margin-right: .9rem; }
+.hore nav a[aria-current] { font-weight: 700; text-decoration: none; }
 .uvod h1 { font-size: clamp(3.6rem, 10vw, 6.5rem); line-height: .95; }
 .uvod .heslo { font: 700 clamp(1.35rem, 2.6vw, 1.8rem)/1.25 Nunito, sans-serif; margin: .75rem 0 1rem; max-width: 22ch; }
 .uvod .popis { max-width: 34rem; }
@@ -62,6 +65,8 @@ img { max-width: 100%; height: auto; display: block; }
   border: 8px solid var(--noc); background: var(--noc);
 }
 .mobil img { width: 100%; }
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+.dva .mobil { border-width: 6px; border-radius: 1.8rem; }
 @media (min-width: 48rem) {
   .dvojica { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .vlavo .mobil { order: -1; }

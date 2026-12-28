@@ -7,6 +7,10 @@
 <meta name="description" content="Turista nájde všetky výstupy na vrchol, chatu či sedlo na Slovensku: čas, náročnosť, reťaze, uzávery, počasie a výstrahy. Navigácia aj bez signálu. Zadarmo.">
 <meta name="theme-color" content="#21172b">
 <link rel="canonical" href="https://dorotty.cloud/turista/">
+<link rel="alternate" hreflang="sk" href="https://dorotty.cloud/turista/">
+<link rel="alternate" hreflang="cs" href="https://dorotty.cloud/turista/cs">
+<link rel="alternate" hreflang="en" href="https://dorotty.cloud/turista/en">
+<link rel="alternate" hreflang="x-default" href="https://dorotty.cloud/turista/en">
 <link rel="icon" type="image/png" href="/turista/obr/ikona.png">
 <link rel="apple-touch-icon" href="/turista/obr/ikona.png">
 <meta property="og:type" content="website">
@@ -24,7 +28,10 @@
 
 <header class="uvod">
   <div class="sirka uvod-text">
-    <a class="hore" href="/">Dorotty, s. r. o.</a>
+    <div class="hore">
+      <a href="/">Dorotty, s. r. o.</a>
+      <nav aria-label="Jazyk"><a href="/turista/" lang="sk" aria-current="page">Slovenčina</a> <a href="/turista/cs" lang="cs">Čeština</a> <a href="/turista/en" lang="en">English</a></nav>
+    </div>
     <h1>Turista</h1>
     <p class="heslo">Ukáže vám cestu na vrchol a povie, kedy vyraziť</p>
     <p class="popis">Zadáte vrchol, chatu alebo sedlo a uvidíte všetky výstupy z okolia – s časom, náročnosťou, reťazami, uzávermi a počasím na deň túry. Zadarmo, bez reklám a bez účtu.</p>
@@ -88,9 +95,12 @@
   <div class="sirka dvojica">
     <div>
       <h2>Späť po vlastnej stope</h2>
-      <p>Zapnite Stopu a appka zaznamená vašu cestu. Keď sa potrebujete vrátiť, povedie vás po nej späť. Stopu si môžete uložiť a prejsť znova, rovnako ako súbor GPX od kamaráta.</p>
+      <p>Zapnite Stopu a appka zakreslí vašu cestu hnedou čiarou. Keď sa potrebujete vrátiť, povedie vás späť po fialovej. Stopu si môžete uložiť a prejsť znova, rovnako ako súbor GPX od kamaráta.</p>
     </div>
-    <div class="mobil"><img src="/turista/obr/6-stopa.webp" width="640" height="1392" loading="lazy" alt="Zaznamenaná stopa na mape s tlačidlom Späť po stope"></div>
+    <div class="dva">
+      <div class="mobil"><img src="/turista/obr/6-stopa-zaznam.webp" width="640" height="1391" loading="lazy" alt="Záznam stopy: prejdená cesta je hnedá čiarkovaná čiara"></div>
+      <div class="mobil"><img src="/turista/obr/6-stopa-navrat.webp" width="640" height="1391" loading="lazy" alt="Návrat po stope: cesta späť je fialová čiarkovaná čiara"></div>
+    </div>
   </div>
 </section>
 
