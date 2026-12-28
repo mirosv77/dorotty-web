@@ -135,5 +135,5 @@ footer p { margin: 0 0 .35rem; }
 .hore nav a { display: inline-block; margin-left: .9rem; }
 .hore nav a:first-child { margin-left: 0; }
 .hore nav a[aria-current] { font-weight: 700; text-decoration: none; }
-:lang(en) > body h1 { font-size: clamp(4.2rem, 11vw, 7.5rem); max-width: 5em; }
+:lang(en) > body h1, :lang(hu) > body h1 { font-size: clamp(4.2rem, 11vw, 7.5rem); max-width: 5em; }
 @media (min-width: 44rem) { :lang(en) .vysky li { grid-template-columns: 27rem 1fr; } }
