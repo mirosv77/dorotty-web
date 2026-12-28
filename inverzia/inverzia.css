@@ -1,0 +1,128 @@
+/* Stránka appky Inverzia (/inverzia/). Farby z ikony (nočná obloha, svitanie, hmla) a z grafu appky (žltá = nad hmlou). */
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(/inverzia/obr/barlow-condensed-700.ttf); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(/inverzia/obr/barlow-condensed-600.ttf); }
+
+:root {
+  --noc: #0e1a30;
+  --obloha: #12305e;
+  --ocel: #4e6fa8;
+  --svitanie: #e9a97c;
+  --slnko: #fff1d6;
+  --hmla: #e4ebf5;
+  --hmla-svetla: #f2f6fb;
+  --nad-hmlou: #f3e28c;
+  --atrament: #14213a;
+  --tlmena: #4b5a75;
+  --ciara: #c9d6ea;
+  --odkaz: #234f9c;
+  --nadpis: "Barlow Condensed", "Arial Narrow", -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--hmla-svetla); color: var(--atrament);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3 { font-family: var(--nadpis); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+h3 { font-weight: 600; font-size: 1.5rem; margin-bottom: .35rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--odkaz); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #c8641f; outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+.sirka { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.text { max-width: 38rem; }
+
+/* Úvod: obloha z ikony, vrch nad morom hmly */
+.uvod {
+  position: relative; overflow: hidden; color: #fff; isolation: isolate;
+  background: linear-gradient(var(--obloha) 0, #3d5d95 58%, var(--ocel) 68%, var(--svitanie) 88%, #f6d2a8 100%);
+}
+.hore { display: flex; justify-content: space-between; padding: 1rem 0; font-size: .95rem; }
+.hore a { color: #fff; padding: .4rem 0; }
+.uvod h1 { font-size: clamp(5rem, 15vw, 10rem); line-height: .85; margin-top: 1.5rem; }
+.uvod .heslo { font: 600 clamp(1.8rem, 4vw, 2.7rem)/1.1 var(--nadpis); color: var(--slnko); margin: 1rem 0; }
+.uvod .popis { max-width: 31rem; }
+.vrch { display: block; position: relative; z-index: -1; width: min(112%, 32rem); margin: .5rem auto -1px; }
+.hmla-vlny { position: absolute; z-index: -1; left: -4%; bottom: -1px; width: 108%; height: 9.5rem; }
+.hmla-vlny path { animation: plavba 26s ease-in-out infinite alternate; }
+.hmla-vlny path:nth-child(2) { animation-duration: 34s; animation-direction: alternate-reverse; }
+.hmla-vlny path:nth-child(3) { animation: none; }
+@keyframes plavba { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+@media (prefers-reduced-motion: reduce) { .hmla-vlny path { animation: none; } }
+.tlacidla { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
+.tlacidlo {
+  font: 600 1.3rem/1 var(--nadpis); text-decoration: none; padding: 1rem 1.35rem; border-radius: 12px;
+  color: #fff; background: var(--obloha);
+}
+.tlacidlo:hover { background: var(--odkaz); }
+.uvod .tlacidlo { color: var(--atrament); background: var(--slnko); }
+.uvod .tlacidlo:hover { background: #fff; }
+@media (min-width: 56rem) {
+  .uvod { min-height: min(56vw, 47rem); }
+  .uvod-text { padding-bottom: 15rem; }
+  .vrch { position: absolute; right: max(1rem, 50vw - 36rem); bottom: 0; width: min(50vw, 42rem); margin: 0; }
+  .hmla-vlny { height: 13rem; }
+}
+
+.cast { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+main > .cast:first-child { padding-top: 2rem; }
+.dvojica { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 52rem) {
+  .dvojica { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  .sirsi-obraz { grid-template-columns: 2fr 3fr; }
+}
+
+/* Tri výšky: nad hmlou, na hrane, v hmle */
+.vysky { list-style: none; margin: 2.5rem 0 0; padding: 0; border-radius: 18px; overflow: hidden; }
+.vysky li { display: grid; gap: .25rem 2rem; padding: 1.6rem clamp(1.25rem, 4vw, 2.5rem); }
+.vysky strong { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.05 var(--nadpis); }
+.vysky .nad { background: var(--nad-hmlou); }
+.vysky .hrana { background: #46536b; color: #fff; }
+.vysky .vnutri { background: #d3ddeb; }
+@media (min-width: 44rem) { .vysky li { grid-template-columns: 17rem 1fr; align-items: center; } }
+
+/* Snímky z appky */
+.grafy { display: grid; gap: 1rem; margin-top: 2.5rem; }
+.grafy figure { margin: 0; background: #111a2b; color: #dbe4f3; border-radius: 18px; padding: 1rem; }
+.grafy img { width: 100%; border-radius: 10px; }
+.grafy figcaption { padding: .9rem .35rem .2rem; }
+.grafy figcaption strong { color: #fff; }
+@media (min-width: 52rem) { .grafy { grid-template-columns: 1fr 1fr; } .grafy figure { display: flex; flex-direction: column; justify-content: space-between; } }
+.mobil { width: min(100%, 18.5rem); margin-inline: auto; border-radius: 2.4rem; overflow: hidden; border: 8px solid #060c18; background: #060c18; }
+.mobil img { width: 100%; }
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.dva .mobil { border-width: 5px; border-radius: 1.7rem; }
+.mapa { border-radius: 18px; width: 100%; max-width: 38rem; margin-inline: auto; }
+.vyhlad { border-radius: 18px; width: 100%; margin-top: 2rem; min-height: 15rem; max-height: 31rem; object-fit: cover; object-position: 50% 0; }
+
+/* Výstup za tmy a bezpečnosť */
+.noc { background: var(--noc); color: #e6edf8; }
+.noc a { color: #ffd9a3; }
+.noc .poznamka { color: #b4c2da; }
+.poznamka { font-size: .95rem; color: var(--tlmena); }
+.svit { background: var(--hmla); }
+
+.dalsie { display: grid; gap: 1.75rem 3rem; margin: 2rem 0 0; }
+.dalsie dt { font: 600 1.5rem/1.1 var(--nadpis); margin-bottom: .3rem; }
+.dalsie dd { margin: 0; }
+.krajiny { list-style: none; margin: 2rem 0; padding: 0; display: grid; column-gap: 3rem; }
+.krajiny li { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--ciara); }
+.krajiny b { font: 700 2rem/1 var(--nadpis); color: var(--odkaz); font-variant-numeric: tabular-nums; }
+.krajiny strong { display: block; }
+.krajiny span { color: var(--tlmena); }
+@media (min-width: 44rem) { .dalsie, .krajiny { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .dalsie, .krajiny { grid-template-columns: repeat(3, 1fr); } }
+
+details { border-top: 1px solid var(--ciara); }
+details:last-child { border-bottom: 1px solid var(--ciara); }
+summary { font: 600 1.4rem/1.2 var(--nadpis); padding: 1rem 0; cursor: pointer; }
+.otazky { max-width: 46rem; margin-top: 1.5rem; }
+.kontakt { display: grid; gap: 2rem; margin-top: 3rem; }
+@media (min-width: 48rem) { .kontakt { grid-template-columns: 2fr 1fr; gap: 4rem; } }
+.zdroje { font-size: .92rem; line-height: 1.55; color: var(--tlmena); padding: 3rem 0; overflow-wrap: break-word; }
+.zdroje h2 { font-size: 1.8rem; color: var(--atrament); }
+.zdroje ul { padding-left: 1.1rem; margin: 0; }
+.zdroje li { margin-bottom: .5rem; }
+footer { border-top: 1px solid var(--ciara); padding: 1.5rem 0 2.5rem; font-size: .9rem; color: var(--tlmena); }
+footer p { margin: 0 0 .35rem; }
