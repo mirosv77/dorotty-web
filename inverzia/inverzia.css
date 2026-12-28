@@ -83,12 +83,15 @@ main > .cast:first-child { padding-top: 2rem; }
 @media (min-width: 44rem) { .vysky li { grid-template-columns: 17rem 1fr; align-items: center; } }
 
 /* Snímky z appky */
-.grafy { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.grafy figure { margin: 0; background: #111a2b; color: #dbe4f3; border-radius: 18px; padding: 1rem; }
-.grafy img { width: 100%; border-radius: 10px; }
-.grafy figcaption { padding: .9rem .35rem .2rem; }
+.grafy { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.grafy figure { margin: 0; background: #111925; color: #dbe4f3; border-radius: 18px; padding: 1rem; }
+.grafy figure div { display: grid; gap: .75rem; }
+.grafy img { width: 100%; height: auto; border-radius: 10px; }
+.grafy figcaption { padding: .8rem .35rem .2rem; }
 .grafy figcaption strong { color: #fff; }
-@media (min-width: 52rem) { .grafy { grid-template-columns: 1fr 1fr; } .grafy figure { display: flex; flex-direction: column; justify-content: space-between; } }
+.grafy small { display: block; margin-top: .2rem; color: #a9b8d0; }
+.grafy a { color: inherit; }
+@media (min-width: 40rem) { .grafy figure div { grid-template-columns: 1fr 1fr; } }
 .mobil { width: min(100%, 18.5rem); margin-inline: auto; border-radius: 2.4rem; overflow: hidden; border: 8px solid #060c18; background: #060c18; }
 .mobil img { width: 100%; }
 .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -126,3 +129,11 @@ summary { font: 600 1.4rem/1.2 var(--nadpis); padding: 1rem 0; cursor: pointer; 
 .zdroje li { margin-bottom: .5rem; }
 footer { border-top: 1px solid var(--ciara); padding: 1.5rem 0 2.5rem; font-size: .9rem; color: var(--tlmena); }
 footer p { margin: 0 0 .35rem; }
+
+/* Prepínač jazyka a dlhší anglický názov */
+.hore { flex-wrap: wrap; gap: 0 1.5rem; }
+.hore nav a { display: inline-block; margin-left: .9rem; }
+.hore nav a:first-child { margin-left: 0; }
+.hore nav a[aria-current] { font-weight: 700; text-decoration: none; }
+:lang(en) > body h1 { font-size: clamp(4.2rem, 11vw, 7.5rem); max-width: 5em; }
+@media (min-width: 44rem) { :lang(en) .vysky li { grid-template-columns: 27rem 1fr; } }
