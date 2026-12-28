@@ -32,7 +32,8 @@ img { max-width: 100%; height: auto; display: block; }
 /* Úvod */
 .uvod { background: var(--obloha); }
 .uvod-text { padding: 1.25rem 0 2rem; }
-.hore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; font-size: .95rem; margin-bottom: 1.5rem; }
+/* Prepínač jazyka ostáva vľavo: vpravo by ho na širokom okne zakryla silueta. */
+.hore { font-size: .95rem; margin-bottom: 1.5rem; }
 .hore a { color: var(--atrament); display: inline-block; padding: .4rem 0; }
 .hore nav a { margin-right: .9rem; }
 .hore nav a[aria-current] { font-weight: 700; text-decoration: none; }
@@ -50,7 +51,6 @@ img { max-width: 100%; height: auto; display: block; }
 @media (min-width: 56rem) {
   .uvod { position: relative; background: url(/turista/obr/uvod.webp) 60% 100% / cover no-repeat; min-height: min(48.8vw, 46rem); }
   .uvod-obraz { display: none; }
-  .hore { justify-content: flex-start; gap: .25rem 2.5rem; } /* vpravo by prepínač jazyka zakryla silueta */
   .uvod-text { padding-bottom: 5rem; }
   .uvod .popis { max-width: 29rem; }
 }
