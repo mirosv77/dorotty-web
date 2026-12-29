@@ -134,5 +134,5 @@ footer p { margin: 0 0 .35rem; }
 .hore { flex-wrap: wrap; gap: 0 1.5rem; }
 .hore nav { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
 .hore nav a[aria-current] { font-weight: 700; text-decoration: none; }
-:is(:lang(en), :lang(hu), :lang(pl), :lang(de)) > body h1 { font-size: clamp(4.2rem, 11vw, 7.5rem); max-width: 5em; }
-@media (min-width: 44rem) { :is(:lang(en), :lang(pl), :lang(de)) .vysky li { grid-template-columns: 27rem 1fr; } }
+:not(:lang(sk), :lang(cs)) > body h1 { font-size: clamp(4.2rem, 11vw, 7.5rem); max-width: 5em; }
+@media (min-width: 44rem) { :not(:lang(sk), :lang(cs), :lang(hu)) > body .vysky li { grid-template-columns: 27rem 1fr; } }

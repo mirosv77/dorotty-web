@@ -10,7 +10,7 @@ Statický web: čisté HTML a jeden súbor CSS, bez JavaScriptu, knižníc a bui
 - `privacy.html` — zásady po anglicky
 - `datenschutz.html` — zásady po nemecky
 - `gymdict/` — GymDict: o aplikácii a podpora (`index.html`), zásady ochrany súkromia (`sukromie.html`)
-- `inverzia/` — Inverzia: o aplikácii a podpora (`index.html`, česky `cs.html`, poľsky `pl.html`, maďarsky `hu.html`, nemecky `de.html`, anglicky `en.html`), podmienky používania (`podmienky.html`), odkazy do obchodov z Instagramu (`appka.html`, `android.html`, `get.html`); úvod má vlastný štýl `inverzia.css` a obrázky a písmo Barlow Condensed (SIL OFL 1.1) v `obr/` (snímky ostatných jazykov v `obr/cs/`, `obr/pl/`, `obr/hu/`, `obr/de/`, `obr/en/`)
+- `inverzia/` — Inverzia: o aplikácii a podpora (`index.html`, česky `cs.html`, poľsky `pl.html`, maďarsky `hu.html`, slovinsky `sl.html`, nemecky `de.html`, taliansky `it.html`, francúzsky `fr.html`, anglicky `en.html`), podmienky používania (`podmienky.html`), odkazy do obchodov z Instagramu (`appka.html`, `android.html`, `get.html`); úvod má vlastný štýl `inverzia.css` a obrázky a písmo Barlow Condensed (SIL OFL 1.1) v `obr/` (snímky ostatných jazykov v `obr/<jazyk>/`)
 - `turista/` — Turista: o aplikácii a podpora (`index.html`, česky `cs.html`, anglicky `en.html`), zásady ochrany súkromia (`sukromie.html`), podmienky používania (`podmienky.html`); úvod má vlastný štýl `turista.css` a obrázky a písmo Nunito (SIL OFL 1.1) v `obr/`
 - `vyjazd/` — Výjazd: podpora, zásady ochrany súkromia, podmienky používania, zmluva o spracúvaní, zrušenie účtu a návod; stránky sa generujú z podkladov aplikácie, needituj ich ručne
 - `404.html` — stránka „Stránka sa nenašla“
