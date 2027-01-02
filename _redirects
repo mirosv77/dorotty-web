@@ -5,3 +5,7 @@
 /modely/ggml-kinit-parakeet-tdt-0.6b-v3-sk-q4_0.bin https://modely.dorotty.cloud/gymdict/ggml-kinit-parakeet-tdt-0.6b-v3-sk-q4_0.bin 302
 /modely/ggml-silero-v6.2.0.bin https://modely.dorotty.cloud/gymdict/ggml-silero-v6.2.0.bin 302
 /modely/* https://github.com/mirosv77/gymdict-modely/releases/download/v1/:splat 302
+
+# Slovenská stránka Inverzie je bez prípony; /inverzia/sk je len skratka na ňu.
+/inverzia/sk /inverzia/ 301
+/inverzia/sk/ /inverzia/ 301
